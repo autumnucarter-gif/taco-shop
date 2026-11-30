@@ -1,5 +1,7 @@
 package com.pluralsight.tacoshop;
 
+import java.math.BigDecimal;
+
 public abstract class Topping {
 
     private String name;
@@ -12,4 +14,5 @@ public abstract class Topping {
         return name;
     }
 
+    public abstract BigDecimal getPrice(String tacoSize);
 }
