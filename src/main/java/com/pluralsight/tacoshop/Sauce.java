@@ -1,0 +1,15 @@
+package com.pluralsight.tacoshop;
+
+import java.math.BigDecimal;
+
+public class Sauce extends Topping{
+
+    public Sauce(String name) {
+        super(name);
+    }
+
+    @Override
+    public BigDecimal getPrice(String tacoSize) {
+        return BigDecimal.ZERO;
+    }
+}
