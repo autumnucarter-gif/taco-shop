@@ -11,7 +11,7 @@ public class Meat extends PremiumTopping {
     @Override
     public BigDecimal getPrice(String tacoSize) {
         BigDecimal price = BigDecimal.ZERO;
-        
+
         switch (tacoSize.toLowerCase()) {
             case "3-taco":
                 price = new BigDecimal("2.00");

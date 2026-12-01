@@ -25,7 +25,30 @@ public class Taco implements MenuItem {
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        BigDecimal price;
+
+        switch (size.toLowerCase()) {
+            case "3 tacos":
+                price = new BigDecimal("9.00");
+                break;
+            case "burrito":
+                price = new BigDecimal("8.50");
+                break;
+            case "single":
+            default:
+                price = new BigDecimal("3.50");
+                break;
+        }
+
+        if (coveredInSalsaAndQueso) {
+            price = price.add(new BigDecimal("1.00"));
+        }
+
+        for (Topping topping : toppings) {
+            price = price.add(topping.getPrice(size));
+        }
+
+        return price;
     }
 
     @Override
