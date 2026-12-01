@@ -1,6 +1,7 @@
 package com.pluralsight.model;
 
 import com.pluralsight.tacoshop.MenuItem;
+import com.pluralsight.tacoshop.PremiumTopping;
 import com.pluralsight.tacoshop.Topping;
 
 import java.math.BigDecimal;
@@ -53,6 +54,28 @@ public class Taco implements MenuItem {
 
     @Override
     public String getDescription() {
-        return "";
+
+        StringBuilder builder = new StringBuilder();
+        builder.append(size).append(" (").append(shell).append(" shell)");
+
+        if (coveredInSalsaAndQueso) {
+            builder.append(" [ Covered in Salsa & Queso ] ");
+        }
+
+        if (!toppings.isEmpty()) {
+            builder.append("/n Topping: ");
+            for (int i = 0; i < toppings.size(); i++) {
+                 Topping topping = toppings.get(i);
+                builder.append(topping.getName());
+
+                if (topping instanceof PremiumTopping && ((PremiumTopping) topping).isExtra()) {
+                    builder.append(" (Extra)");
+                }
+                if (i < toppings.size() - 1) {
+                    builder.append(", ");
+                }
+            }
+        }
+        return builder.toString();
     }
 }
