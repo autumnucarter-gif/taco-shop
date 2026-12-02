@@ -29,6 +29,6 @@ public class Drink implements MenuItem {
 
     @Override
     public String getDescription() {
-        return "";
+        return size + " " + flavor + "Drink";
     }
 }
