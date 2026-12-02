@@ -63,7 +63,7 @@ public class Taco implements MenuItem {
         }
 
         if (!toppings.isEmpty()) {
-            builder.append("/n Topping: ");
+            builder.append("\n Topping: ");
             for (int i = 0; i < toppings.size(); i++) {
                  Topping topping = toppings.get(i);
                 builder.append(topping.getName());
