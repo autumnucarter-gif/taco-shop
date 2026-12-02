@@ -16,7 +16,15 @@ public class Drink implements MenuItem {
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        switch (size.toLowerCase()) {
+            case "large":
+                return new BigDecimal("3.00");
+            case "medium":
+                return new BigDecimal("2.50");
+            case "small":
+            default:
+                return new BigDecimal("2.00");
+        }
     }
 
     @Override
