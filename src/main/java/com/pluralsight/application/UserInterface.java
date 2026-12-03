@@ -2,6 +2,7 @@ package com.pluralsight.application;
 
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Taco;
+import com.pluralsight.tacoshop.Cheese;
 import com.pluralsight.tacoshop.Meat;
 
 import java.util.Scanner;
@@ -137,7 +138,28 @@ public class UserInterface {
                 System.out.println(meatName + " added.");
             }
         }
-
+        // 5. Add Cheese
+        boolean addingCheese = true;
+        while (addingCheese) {
+            System.out.println("\nAdd Cheese (0 when done): 1) Queso Fresco   2) Oaxaca  3) Cotija  4) Cheddar");
+            System.out.println("Choice: ");
+            String cheeseChoice = scanner.nextLine().trim();
+            String cheeseName = switch (cheeseChoice) {
+                case "1" -> "Queso Fresco";
+                case "2" -> "Oaxaca";
+                case "3" -> "Cotija";
+                case "4" -> "Cheddar";
+                default -> null;
+        };
+            if (cheeseName == null) {
+                addingCheese = false;
+            }else {
+                System.out.print("Extra " + cheeseName + "? (Y/N): ");
+                boolean extra = scanner.nextLine().trim().equalsIgnoreCase("Y");
+                taco.addTopping(new Cheese(cheeseName, extra));
+                System.out.println(cheeseName + " added.");
+            }
+        }
 
 
     }
