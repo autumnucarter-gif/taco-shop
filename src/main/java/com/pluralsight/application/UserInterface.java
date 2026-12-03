@@ -5,6 +5,7 @@ import com.pluralsight.model.Taco;
 import com.pluralsight.tacoshop.Cheese;
 import com.pluralsight.tacoshop.Meat;
 import com.pluralsight.tacoshop.RegularTopping;
+import com.pluralsight.tacoshop.Sauce;
 
 import java.util.Scanner;
 
@@ -188,6 +189,31 @@ public class UserInterface {
                 System.out.println(toppingName + " added.");
             }
         }
+        // 7. Adding sauce
+        boolean addingSauce = true;
+        while (addingSauce) {
+            System.out.println("\nAdd Sauce (0 when done): 1) Salsa Verde  2) Salsa Roja  3) Chipotle  4) Habanero  5) Mild  6) Extra Hot");
+            System.out.println("Choice: ");
+            String sauceChoice = scanner.nextLine().trim();
+            String sauceName = switch (sauceChoice) {
+                case "1" -> "Salsa Verde";
+                case "2" -> "Salsa Roja";
+                case "3" -> "Chipotle";
+                case "4" -> "Habanero";
+                case "5" -> "Mild";
+                case "6" -> "Extra Hot";
+                default -> null;
+            };
+
+            if (sauceName == null) {
+                addingSauce = false;
+            }else {
+                taco.addTopping(new Sauce(sauceName));
+                System.out.println(sauceName + " added.");
+            }
+        }
+        currentOrder.addItems(taco);
+        System.out.println("Taco added to order! ");
 
     }
     private void processAddDrink() {
