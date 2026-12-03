@@ -1,6 +1,7 @@
 package com.pluralsight.application;
 
 import com.pluralsight.model.Order;
+import com.pluralsight.model.Taco;
 
 import java.util.Scanner;
 
@@ -102,6 +103,14 @@ public class UserInterface {
             case "3" -> "Burrito";
             default -> "Single";
         };
+
+        // 3. Covered in Salsa & Queso
+        System.out.println("Covered in Salsa & Queso? (Y/N): ");
+        boolean covered = scanner.nextLine().trim().equalsIgnoreCase("Y");
+
+        Taco taco = new Taco(shell, size, covered);
+
+
 
     }
     private void processAddDrink() {
