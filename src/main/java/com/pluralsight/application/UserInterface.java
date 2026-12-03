@@ -93,6 +93,16 @@ public class UserInterface {
             default -> "Corn";
         };
 
+        // 2. Select size
+        System.out.println("Select Size: 1) Single  2) 3 Tacos  3) Burrito");
+        System.out.println("Choice: ");
+        String sizeChoice = scanner.nextLine().trim();
+        String size = switch (sizeChoice) {
+            case "2" -> "3 Tacos";
+            case "3" -> "Burrito";
+            default -> "Single";
+        };
+
     }
     private void processAddDrink() {
 
