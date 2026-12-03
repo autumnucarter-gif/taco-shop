@@ -262,7 +262,23 @@ public class UserInterface {
         System.out.println("Chips & " + salsaType + " added to order!");
     }
     private boolean processCheckout() {
+        if (currentOrder.isEmpty()) {
+            System.out.println("\nYour order is empty! Add at least one item before processing to checkout.");
+            return false;
+        }
+        System.out.printf("TOTAL: $%.2f", currentOrder.getTotal());
 
+        System.out.print("\nConfirm order? (Y/N): ");
+        String confirm = scanner.nextLine().trim();
+
+        if (confirm.equalsIgnoreCase("Y")) {
+            ReceiptFileManager fileManager = new ReceiptFileManager();
+            fileManager.saveReceipt(currentOrder);
+            currentOrder = null;
+            return true;
+        }else {
+            System.out.println("Returing to order screen...");
+            return false;
+        }
     }
-
 }
