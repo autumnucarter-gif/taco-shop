@@ -39,7 +39,7 @@ public class ReceiptFileManager {
 
             writer.write("------------------------------------------");
             writer.newLine();
-            writer.write(String.format("TOTAL: $%.2f", order.getOrderTime()));
+            writer.write(String.format("TOTAL: $%.2f", order.getTotal()));
             writer.newLine();
             writer.write("==========================================");
             writer.newLine();
