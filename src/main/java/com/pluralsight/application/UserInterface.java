@@ -1,5 +1,6 @@
 package com.pluralsight.application;
 
+import com.pluralsight.model.ChipsAndSalsa;
 import com.pluralsight.model.Drink;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Taco;
@@ -245,7 +246,20 @@ public class UserInterface {
 
     }
     private void processAddChipsAndSalsa() {
+        System.out.println("\n---- ADD CHIPS & SALSA ----");
+        System.out.println("Select Salsa Type: 1) Salsa Verde  2) Salsa Roja  3) Pico de Gallo  4) Queso  5) Guacamole");
+        System.out.println("Choice: ");
+        String salsaChoice = scanner.nextLine().trim();
+        String salsaType = switch (salsaChoice) {
+            case "2" -> "Salsa Roja";
+            case "3" -> "Pico de Gallo";
+            case "4" -> "Queso";
+            case "5" -> "Guacamole";
+            default -> "Salsa Verde";
+        };
 
+        currentOrder.addItems(new ChipsAndSalsa(salsaType));
+        System.out.println("Chips & " + salsaType + " added to order!");
     }
     private boolean processCheckout() {
 
