@@ -1,5 +1,6 @@
 package com.pluralsight.application;
 
+import com.pluralsight.model.Drink;
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Taco;
 import com.pluralsight.tacoshop.Cheese;
@@ -217,6 +218,30 @@ public class UserInterface {
 
     }
     private void processAddDrink() {
+        System.out.println("\n---- ADD DRINK ----");
+        System.out.println("Select Size: 1) Small  2) Medium  3) Large");
+        System.out.println("Choice: ");
+        String sizeChoice = scanner.nextLine().trim();
+        String size = switch (sizeChoice) {
+            case "2" -> "Medium";
+            case "3" -> "Large";
+            default -> "Small";
+        };
+
+        System.out.println("Select Flavor: 1) Horchata  2) Agua de Jamaica  3) Tamarindo  4) Jarritos Lime  5) Cola  6) Water");
+        System.out.println("Choice: ");
+        String flavorChoice = scanner.nextLine().trim();
+        String flavor = switch (flavorChoice) {
+            case "1" -> "Horchata";
+            case "2" -> "Agua de Jamaica";
+            case "3" -> "Tamarindo";
+            case "4" -> "Jarritos Lime";
+            case "5" -> "Cola";
+            default -> "Water";
+        };
+
+        currentOrder.addItems(new Drink(size, flavor));
+        System.out.println(size + " " + flavor + " added to order!");
 
     }
     private void processAddChipsAndSalsa() {
