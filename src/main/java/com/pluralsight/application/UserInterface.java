@@ -169,7 +169,7 @@ public class UserInterface {
 
         boolean addingTopping = true;
         while (addingTopping) {
-            System.out.println("\nAdd Regular Topping (0 when done): 1) Lettuce   2) Cilantro  3) Onions  4) Tomatoes  5) Jalapnenos  6) Rashishes  7) Pico de Gallo  8) Guacamole  9) Corn");
+            System.out.println("\nAdd Regular Topping (0 when done): 1) Lettuce   2) Cilantro  3) Onions  4) Tomatoes  5) Jalapenos  6) Radishes  7) Pico de Gallo  8) Guacamole  9) Corn");
             System.out.println("Choice: ");
             String toppingChoice = scanner.nextLine().trim();
             String toppingName = switch (toppingChoice) {
@@ -178,7 +178,7 @@ public class UserInterface {
                 case "3" -> "Onions";
                 case "4" -> "Tomatoes";
                 case "5" -> "Jalapenos";
-                case "6" -> "Rashishes";
+                case "6" -> "Radishes";
                 case "7" -> "Pico de Gallo";
                 case "8" -> "Guacamole";
                 case "9" -> "Corn";
