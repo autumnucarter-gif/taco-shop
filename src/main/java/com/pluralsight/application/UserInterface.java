@@ -4,6 +4,7 @@ import com.pluralsight.model.Order;
 import com.pluralsight.model.Taco;
 import com.pluralsight.tacoshop.Cheese;
 import com.pluralsight.tacoshop.Meat;
+import com.pluralsight.tacoshop.RegularTopping;
 
 import java.util.Scanner;
 
@@ -161,6 +162,32 @@ public class UserInterface {
             }
         }
 
+        // 6 Add Regular Toppings
+
+        boolean addingTopping = true;
+        while (addingTopping) {
+            System.out.println("\nAdd Regular Topping (0 when done): 1) Lettuce   2) Cilantro  3) Onions  4) Tomatoes  5) Jalapnenos  6) Rashishes  7) Pico de Gallo  8) Guacamole  9) Corn");
+            System.out.println("Choice: ");
+            String toppingChoice = scanner.nextLine().trim();
+            String toppingName = switch (toppingChoice) {
+                case "1" -> "Lettuce";
+                case "2" -> "Cilantro";
+                case "3" -> "Onions";
+                case "4" -> "Tomatoes";
+                case "5" -> "Jalapenos";
+                case "6" -> "Rashishes";
+                case "7" -> "Pico de Gallo";
+                case "8" -> "Guacamole";
+                case "9" -> "Corn";
+                default -> null;
+            };
+            if (toppingName == null) {
+                addingTopping = false;
+            } else {
+                taco.addTopping(new RegularTopping(toppingName));
+                System.out.println(toppingName + " added.");
+            }
+        }
 
     }
     private void processAddDrink() {
