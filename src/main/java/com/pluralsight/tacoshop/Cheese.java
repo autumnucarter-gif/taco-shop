@@ -12,7 +12,7 @@ public class Cheese extends PremiumTopping{
         BigDecimal price = BigDecimal.ZERO;
 
         switch (tacoSize.toLowerCase()) {
-            case "3-taco":
+            case "3 taco":
                 price = new BigDecimal("1.50");
                 if (isExtra()) {
                     price = price.add(new BigDecimal("0.60"));

@@ -13,7 +13,7 @@ public class Meat extends PremiumTopping {
         BigDecimal price = BigDecimal.ZERO;
 
         switch (tacoSize.toLowerCase()) {
-            case "3-taco":
+            case "3 taco":
                 price = new BigDecimal("2.00");
                 if (isExtra()) {
                     price = price.add(new BigDecimal("1.00"));
