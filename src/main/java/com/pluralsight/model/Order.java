@@ -23,6 +23,9 @@ public class Order {
     public List<MenuItem> getItems() {
         return items;
     }
+    public void addItems(MenuItem item) {
+        items.add(item);
+    }
     public BigDecimal getTotal() {
         BigDecimal total = BigDecimal.ZERO;
         for (MenuItem item : items) {
