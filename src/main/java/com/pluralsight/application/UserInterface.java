@@ -68,7 +68,7 @@ public class UserInterface {
                     }
                     break;
                 case "0":
-                    System.out.println("Order cancelled. ");
+                    System.out.println("Order canceled. ");
                     currentOrder = null;
                     ordering = false;
                     break;
@@ -80,6 +80,18 @@ public class UserInterface {
     }
 
     private void processAddTaco() {
+        System.out.println("\n---- BUILD YOUR TACO. ----");
+
+        // 1.Select Shell
+        System.out.println("Select shell: 1) Corn   2) Flour  3) Hard shell  4) Bowl");
+        System.out.println("Choice: ");
+        String shellChoice = scanner.nextLine().trim();
+        String shell = switch (shellChoice) {
+            case "2" -> "Flour";
+            case "3" -> "Hard Shell";
+            case "4" -> "Bowl";
+            default -> "Corn";
+        };
 
     }
     private void processAddDrink() {
