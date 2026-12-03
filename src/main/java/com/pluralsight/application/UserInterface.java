@@ -2,6 +2,7 @@ package com.pluralsight.application;
 
 import com.pluralsight.model.Order;
 import com.pluralsight.model.Taco;
+import com.pluralsight.tacoshop.Meat;
 
 import java.util.Scanner;
 
@@ -126,7 +127,18 @@ public class UserInterface {
                 case "6" -> "Pescado";
                 default -> null;
             };
+
+            if (meatName == null) {
+                addingMeats = false;
+            }else {
+                System.out.print("Extra " + meatName + "? (Y/N): ");
+                boolean extra = scanner.nextLine().trim().equalsIgnoreCase("Y");
+                taco.addTopping(new Meat(meatName, extra));
+                System.out.println(meatName + " added.");
+            }
         }
+
+
 
     }
     private void processAddDrink() {
