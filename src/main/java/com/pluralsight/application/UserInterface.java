@@ -111,6 +111,22 @@ public class UserInterface {
         Taco taco = new Taco(shell, size, covered);
 
 
+        // 4. Add Meats
+        boolean addingMeats = true;
+        while (addingMeats) {
+            System.out.println("\nAdd Meat (0 when done): 1) Carne Asada   2) Al Pastor  3) Carnitas  4) Pollo  5) Chorizo  6) Pescado");
+            System.out.println("Choice: ");
+            String meatChoice = scanner.nextLine().trim();
+            String meatName = switch (meatChoice) {
+                case "1" -> "Carne Asada";
+                case "2" -> "Al Pastor";
+                case "3" -> "Carnitas";
+                case "4" -> "Pollo";
+                case "5" -> "Chorizo";
+                case "6" -> "Pescado";
+                default -> null;
+            };
+        }
 
     }
     private void processAddDrink() {
