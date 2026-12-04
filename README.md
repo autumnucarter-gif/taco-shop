@@ -53,17 +53,13 @@
 
 
 
-![Main menu]
+![Main menu](images/m![Screenshot 2026-12-04 004141.png](Screenshot%202026-12-04%20004141.png)enu.png)
 
-![One feature in action](images/feat![](C:\Users\autumncarter\OneDrive - Year Up- BOS\Pluralsight\capstones\taco-shop\Screenshot 2026-12-04 004155.png)ure.png)
 
 ## A piece of code I am proud of
 
-![Piece of code I'm proud of] (![](C:\Users\autumncarter\OneDrive - Year Up- BOS\Pluralsight\capstones\taco-shop\Screenshot 2026-12-04 004141.png))
+![One feature in action](images/feat![Screenshot 2026-12-04 004155.png](Screenshot%202026-12-04%20004155.png)ure.png)
 
-```java
-
-```
 
 ## Future Work
 
